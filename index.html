@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Painel demonstrativo de pedidos para um negócio local fictício, feito com HTML, CSS e JavaScript puro.">
+  <title>Painel de Pedidos — Exemplo Demonstrativo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="link-pular" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header class="topo">
+    <div class="container topo__conteudo">
+      <div>
+        <p class="topo__rotulo">Portfólio · Exemplo local</p>
+        <h1>Painel de pedidos</h1>
+        <p class="topo__descricao">
+          Organização simples de pedidos para um negócio local fictício:
+          cadastro, acompanhamento de status, busca, totais do dia e exportação em CSV.
+        </p>
+      </div>
+      <p class="selo" aria-label="Todos os dados exibidos são fictícios">Dados 100% fictícios</p>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container">
+    <section class="aviso" aria-labelledby="aviso-titulo">
+      <h2 id="aviso-titulo">Projeto demonstrativo</h2>
+      <p>
+        Este painel foi criado apenas para demonstração. Nomes, itens e valores são inventados,
+        nenhum dado é enviado para servidores e as alterações ficam salvas somente no
+        <strong>localStorage deste navegador</strong>. Não insira dados reais de clientes aqui.
+      </p>
+    </section>
+
+    <section aria-labelledby="resumo-titulo">
+      <div class="secao-cabecalho">
+        <h2 id="resumo-titulo">Resumo do dia</h2>
+        <p id="data-hoje" class="texto-suave"></p>
+      </div>
+
+      <div class="cartoes">
+        <article class="cartao">
+          <p class="cartao__rotulo">Pedidos de hoje</p>
+          <p class="cartao__valor" id="total-pedidos">0</p>
+          <p class="cartao__detalhe" id="detalhe-cancelados">Nenhum cancelado</p>
+        </article>
+
+        <article class="cartao">
+          <p class="cartao__rotulo">Valor do dia</p>
+          <p class="cartao__valor" id="total-valor">R$ 0,00</p>
+          <p class="cartao__detalhe">Sem contar pedidos cancelados</p>
+        </article>
+
+        <article class="cartao">
+          <p class="cartao__rotulo">Ticket médio</p>
+          <p class="cartao__valor" id="ticket-medio">R$ 0,00</p>
+          <p class="cartao__detalhe">Média dos pedidos válidos de hoje</p>
+        </article>
+
+        <article class="cartao">
+          <p class="cartao__rotulo">Em andamento</p>
+          <p class="cartao__valor" id="total-andamento">0</p>
+          <p class="cartao__detalhe">Recebidos, em preparo ou prontos</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="painel" aria-labelledby="novo-pedido-titulo">
+        <h2 id="novo-pedido-titulo">Adicionar pedido</h2>
+        <p class="texto-suave">Use apenas informações inventadas para testar o painel.</p>
+
+        <form id="form-pedido" class="formulario">
+          <div class="campo">
+            <label for="cliente">Nome fictício do cliente</label>
+            <input
+              id="cliente"
+              name="cliente"
+              type="text"
+              maxlength="60"
+              autocomplete="off"
+              placeholder="Ex.: Ana Exemplo"
+              required
+            >
+          </div>
+
+          <div class="campo">
+            <label for="item">Item do pedido</label>
+            <input
+              id="item"
+              name="item"
+              type="text"
+              maxlength="80"
+              autocomplete="off"
+              placeholder="Ex.: Marmita do dia"
+              required
+            >
+          </div>
+
+          <div class="campo">
+            <label for="valor">Valor (R$)</label>
+            <input
+              id="valor"
+              name="valor"
+              type="number"
+              min="0.01"
+              step="0.01"
+              inputmode="decimal"
+              placeholder="32,50"
+              required
+            >
+          </div>
+
+          <div class="campo">
+            <label for="canal">Canal</label>
+            <select id="canal" name="canal">
+              <option value="Balcão">Balcão</option>
+              <option value="Retirada">Retirada</option>
+              <option value="Entrega local">Entrega local</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="status-inicial">Status inicial</label>
+            <select id="status-inicial" name="status-inicial">
+              <option value="recebido">Recebido</option>
+              <option value="em_preparo">Em preparo</option>
+              <option value="pronto">Pronto</option>
+              <option value="entregue">Entregue</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="observacao">Observação <span class="texto-suave">(opcional)</span></label>
+            <textarea
+              id="observacao"
+              name="observacao"
+              rows="3"
+              maxlength="140"
+              placeholder="Ex.: Sem cebola"
+            ></textarea>
+          </div>
+
+          <button class="botao botao--primario botao--largo" type="submit">
+            Adicionar pedido
+          </button>
+        </form>
+      </section>
+
+      <section class="painel" aria-labelledby="pedidos-titulo">
+        <div class="secao-cabecalho secao-cabecalho--acoes">
+          <div>
+            <h2 id="pedidos-titulo">Pedidos</h2>
+            <p class="texto-suave">Altere o status diretamente na lista.</p>
+          </div>
+          <div class="acoes">
+            <button id="botao-exportar" class="botao botao--secundario" type="button">
+              Exportar CSV
+            </button>
+            <button id="botao-restaurar" class="botao botao--fantasma" type="button">
+              Restaurar exemplos
+            </button>
+          </div>
+        </div>
+
+        <div class="filtros" aria-label="Filtros da lista de pedidos">
+          <div class="campo campo--busca">
+            <label for="busca">Buscar</label>
+            <input
+              id="busca"
+              type="search"
+              autocomplete="off"
+              placeholder="Cliente, item, canal ou observação"
+            >
+          </div>
+
+          <div class="campo">
+            <label for="filtro-status">Filtrar por status</label>
+            <select id="filtro-status">
+              <option value="todos">Todos os status</option>
+              <option value="recebido">Recebido</option>
+              <option value="em_preparo">Em preparo</option>
+              <option value="pronto">Pronto</option>
+              <option value="entregue">Entregue</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </div>
+
+          <button id="botao-limpar-filtros" class="botao botao--fantasma" type="button">
+            Limpar filtros
+          </button>
+        </div>
+
+        <p id="resultado-filtros" class="texto-suave" aria-live="polite"></p>
+
+        <div class="tabela-area">
+          <table class="tabela">
+            <caption class="somente-leitor">
+              Lista de pedidos fictícios com cliente, item, horário, canal, valor, status e ações
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Cliente</th>
+                <th scope="col">Item</th>
+                <th scope="col">Horário</th>
+                <th scope="col">Canal</th>
+                <th scope="col">Valor</th>
+                <th scope="col">Status</th>
+                <th scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-pedidos"></tbody>
+          </table>
+        </div>
+
+        <div id="estado-vazio" class="estado-vazio" hidden>
+          <h3>Nenhum pedido encontrado</h3>
+          <p>Adicione um pedido fictício ou limpe os filtros para ver a lista novamente.</p>
+        </div>
+
+        <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>
+        Exemplo fictício feito com HTML, CSS e JavaScript puro.
+        Sem backend, sem login, sem pagamentos e sem coleta de dados.
+      </p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="aviso-sem-js">
+      Ative o JavaScript no navegador para usar este painel demonstrativo.
+    </p>
+  </noscript>
+</body>
+</html>
